@@ -1,5 +1,6 @@
 [install]
 saveTextLockfile = true
+exact = true
 
 [test]
 preload = [
