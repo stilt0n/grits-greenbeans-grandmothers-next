@@ -5,22 +5,12 @@ on:
 jobs:
   test-preview-deployment:
     if: github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success'
-    # Image pull plus tests. Host apt installs previously ran past 5 minutes.
+    # A slow apt mirror has run past 5 minutes and cancelled the job before tests started.
     timeout-minutes: 10
-    # Current LTS. The job itself runs in the Noble Playwright image below.
+    # Current LTS. Playwright has to support this image before browser install works.
     runs-on: ubuntu-26.04
-    # Browsers in this image match @playwright/test 1.65.2 in bun.lock.
-    # Firefox will not launch as root when HOME is /github/home (owned by uid 1001).
-    container:
-      image: mcr.microsoft.com/playwright:v1.65.2-noble
-      options: --ipc=host
-    env:
-      HOME: /root
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      # The Noble image has no unzip, and setup-bun needs it to unpack the binary.
-      - name: Install unzip
-        run: apt-get update && apt-get install -y --no-install-recommends unzip
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: .bun-version
@@ -28,8 +18,27 @@ jobs:
       - name: Install depenendencies
         run: bun install
 
+      # deployment_status runs have no GITHUB_REF, so actions/cache cannot
+      # restore or save ~/.cache/ms-playwright. CI only needs Chromium.
+      # Firefox and WebKit stay in playwright.config.ts for local runs.
+      # OS packages and the browser binary do not depend on each other.
+      - name: Install Playwright browsers
+        run: |
+          bunx playwright install-deps chromium &
+          deps_pid=$!
+          bunx playwright install chromium &
+          browsers_pid=$!
+          deps_status=0
+          browsers_status=0
+          wait "$deps_pid" || deps_status=$?
+          wait "$browsers_pid" || browsers_status=$?
+          if [ "$deps_status" -ne 0 ] || [ "$browsers_status" -ne 0 ]; then
+            echo "playwright install-deps exited ${deps_status}, playwright install exited ${browsers_status}"
+            exit 1
+          fi
+
       - name: Run Playwright tests
-        run: bunx playwright test
+        run: bunx playwright test --project=chromium
         env:
           BASE_URL: ${{ github.event.deployment_status.environment_url }}
           VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
