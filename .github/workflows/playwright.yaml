@@ -9,8 +9,8 @@ jobs:
   test-preview-deployment:
     if: github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success'
     timeout-minutes: 5
-    # ubuntu-latest is Ubuntu 26.04. Playwright 1.59 cannot install Chromium there.
-    runs-on: ubuntu-24.04
+    # Current LTS. Playwright has to support this image before browser install works.
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2

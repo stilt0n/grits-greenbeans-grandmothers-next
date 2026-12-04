@@ -8,7 +8,7 @@ on:
 jobs:
   lint-pull-request:
     name: lint pull request
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout pull request
         uses: actions/checkout@v4
