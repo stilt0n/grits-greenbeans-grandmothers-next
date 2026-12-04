@@ -50,10 +50,10 @@ export const recipeFormSchema = z.object({
     .default(null)
     .transform((str) => (str === '' ? null : str)),
   imageFileList: z
-    .unknown()
-    // We can't use `FileList` directly here because it's browser-only. For
-    // length 0 FileLists, we deliberately fall back to `null`
-    .transform((value) => ((value as any)?.length ? (value as FileList) : null))
+    // FileList is browser-only, so this is a type-only check. Empty lists
+    // become null. A typed input keeps the recipe form field as FileList | null.
+    .custom<FileList | null>()
+    .transform((value) => (value?.length ? value : null))
     .refine(
       (fl) => fl === null || fl.length === 1,
       'Upload a maximum of one image'
@@ -114,7 +114,12 @@ export const intermediateSchema = baseRecipeSchema.extend({
       }
       return null;
     }),
-  image: z.unknown().transform((value) => value as File | undefined),
+  // z.unknown() does not accept a missing key in Zod 4. Recipes can be saved
+  // with no image, so this has to be optional before the transform.
+  image: z
+    .unknown()
+    .optional()
+    .transform((value) => value as File | undefined),
 });
 
 export type SearchCategory = 'title' | 'author' | 'tag';

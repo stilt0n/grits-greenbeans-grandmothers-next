@@ -89,6 +89,23 @@ describe('convertFormDataToRecipe', () => {
     const result = convertFormDataToRecipe(fd, { optional: true });
     expect(result.title).toBe('Just a title');
     expect(result).not.toHaveProperty('description');
+    expect(result).not.toHaveProperty('author');
+  });
+
+  it('accepts a recipe that has no image', () => {
+    const fd = buildFormData({
+      title: 'Pie',
+      description: 'A pie',
+      instructions: '<p>bake</p>',
+      author: 'grandma',
+      recipeTime: '1 hour',
+      tags: 'null',
+    });
+    const result = convertFormDataToRecipe(fd);
+    expect(result).not.toHaveProperty('image');
+    expect(result.title).toBe('Pie');
+    expect(result.author).toBe('grandma');
+    expect(result.tags).toBeNull();
   });
 });
 

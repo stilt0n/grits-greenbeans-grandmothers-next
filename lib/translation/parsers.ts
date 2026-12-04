@@ -44,6 +44,13 @@ export function convertFormDataToRecipe(
 
   if (optional) {
     const validatedData = intermediateSchema.partial().parse(data);
+    // Zod 4 applies object defaults for keys that were not submitted.
+    // Updates should only write fields that were actually in the form.
+    for (const key of Object.keys(validatedData)) {
+      if (!(key in data)) {
+        delete validatedData[key as keyof typeof validatedData];
+      }
+    }
     return validatedData;
   }
 
