@@ -21,7 +21,7 @@
     "backup": "bun ./scripts/backup.ts"
   },
   "dependencies": {
-    "@ai-sdk/openai": "3.0.63",
+    "@ai-sdk/openai": "3.0.147",
     "@ai-sdk/react": "3.0.179",
     "@ai-sdk/rsc": "2.0.177",
     "@aws-sdk/client-s3": "3.1045.0",
