@@ -128,7 +128,7 @@
     "qs": "6.16.1",
     "source-map-js": "1.2.2",
     "terser": "5.51.4",
-    "ws": "8.23.0",
+    "ws": "8.23.1",
     "@esbuild-kit/core-utils>esbuild": "0.25.12",
     "@tiptap/extension-bubble-menu": "3.30.5",
     "@tiptap/extension-floating-menu": "3.30.5",
