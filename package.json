@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@ai-sdk/openai": "3.0.147",
-    "@ai-sdk/react": "3.0.179",
+    "@ai-sdk/react": "3.0.345",
     "@ai-sdk/rsc": "2.0.177",
     "@aws-sdk/client-s3": "3.1045.0",
     "@clerk/nextjs": "6.39.10",
