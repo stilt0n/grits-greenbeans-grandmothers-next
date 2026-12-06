@@ -56,9 +56,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider>
-      <html lang='en' className='h-full'>
-        <body className={cn('h-full flex flex-col', inter.className)}>
+    <html lang='en' className='h-full'>
+      <body className={cn('h-full flex flex-col', inter.className)}>
+        <ClerkProvider>
           {isLocalImageStore() && (
             <div
               role='status'
@@ -78,8 +78,8 @@ export default function RootLayout({
             {children}
           </main>
           <Toaster />
-        </body>
-      </html>
-    </ClerkProvider>
+        </ClerkProvider>
+      </body>
+    </html>
   );
 }

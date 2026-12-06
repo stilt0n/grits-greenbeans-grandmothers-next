@@ -11,7 +11,6 @@ test.describe('middleware route protection', () => {
       `redirects unauthenticated user away from ${route}`,
       { tag: '@smoke' },
       async ({ page }) => {
-        // @ts-ignore — same workaround as signIn.e2e.ts
         await setupClerkTestingToken({ page });
 
         await page.goto(route);
@@ -28,7 +27,6 @@ test.describe('middleware route protection', () => {
       `returns 404 for unauthenticated user at ${route}`,
       { tag: '@smoke' },
       async ({ page }) => {
-        // @ts-ignore — same workaround as signIn.e2e.ts
         await setupClerkTestingToken({ page });
 
         // waitUntil: 'commit' because the route returns a 404 with an
