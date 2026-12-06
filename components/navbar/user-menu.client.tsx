@@ -1,5 +1,5 @@
 'use client';
-import { SignedIn, SignedOut, ClerkLoaded, ClerkLoading } from '@clerk/nextjs';
+import { Show, ClerkLoaded, ClerkLoading } from '@clerk/nextjs';
 import { UserAvatar } from './user-avatar.client';
 import { SignInAvatar } from './sign-in-avatar.client';
 
@@ -7,12 +7,12 @@ export const UserMenu = (props: { className?: string }) => {
   return (
     <div className={props.className}>
       <ClerkLoaded>
-        <SignedIn>
+        <Show when='signed-in'>
           <UserAvatar />
-        </SignedIn>
-        <SignedOut>
+        </Show>
+        <Show when='signed-out'>
           <SignInAvatar />
-        </SignedOut>
+        </Show>
       </ClerkLoaded>
       <ClerkLoading>
         <div>Loading...</div>

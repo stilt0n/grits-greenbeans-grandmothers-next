@@ -1,21 +1,15 @@
-import {
-  SignedIn,
-  SignedOut,
-  SignInButton,
-  SignUpButton,
-  SignOutButton,
-} from '@clerk/nextjs';
+import { Show, SignInButton, SignUpButton, SignOutButton } from '@clerk/nextjs';
 
 export const SidebarLogin = (props: { className?: string }) => {
   return (
     <div className={props.className}>
-      <SignedIn>
+      <Show when='signed-in'>
         <SignOutButton />
-      </SignedIn>
-      <SignedOut>
+      </Show>
+      <Show when='signed-out'>
         <SignInButton />
         <SignUpButton />
-      </SignedOut>
+      </Show>
     </div>
   );
 };
