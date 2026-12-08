@@ -9,7 +9,7 @@
         "@ai-sdk/react": "3.0.179",
         "@ai-sdk/rsc": "2.0.177",
         "@aws-sdk/client-s3": "3.1045.0",
-        "@clerk/nextjs": "6.39.10",
+        "@clerk/nextjs": "6.39.11",
         "@hookform/resolvers": "7.0.10",
         "@libsql/client": "0.10.0",
         "@radix-ui/react-avatar": "1.1.11",
@@ -450,7 +450,7 @@
 
     "@clerk/clerk-react": ["@clerk/clerk-react@5.61.12", "", { "dependencies": { "@clerk/shared": "^3.48.1", "tslib": "2.8.1" }, "peerDependencies": { "react": "^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0", "react-dom": "^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0" } }, "sha512-Skz6k7S/Bmmsc96/zIsd2EFBw6Iks5a2gA8uq+s3Ni6p4syP/DMJC2JGiDjX0vqf+BDTuIJJU48Vp07BvhNcAA=="],
 
-    "@clerk/nextjs": ["@clerk/nextjs@6.39.10", "", { "dependencies": { "@clerk/backend": "^2.34.0", "@clerk/clerk-react": "^5.61.12", "@clerk/shared": "^3.48.1", "@clerk/types": "^4.101.29", "server-only": "0.0.1", "tslib": "2.8.1" }, "peerDependencies": { "next": "^13.5.7 || ^14.2.25 || ^15.2.3 || ^16", "react": "^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0", "react-dom": "^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0" } }, "sha512-XnfeQuHlMEV/Pb+REV5tbt+9Vjdax2nnm0Sg0uM15Va3gkvUikEcGyG1baZ2/OktgzZZ2d3+fJISj7shdEAWMA=="],
+    "@clerk/nextjs": ["@clerk/nextjs@6.39.11", "", { "dependencies": { "@clerk/backend": "^2.35.0", "@clerk/clerk-react": "^5.61.12", "@clerk/shared": "^3.48.1", "@clerk/types": "^4.101.29", "server-only": "0.0.1", "tslib": "2.8.1" }, "peerDependencies": { "next": "^13.5.7 || ^14.2.25 || ^15.2.3 || ^16", "react": "^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0", "react-dom": "^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0" } }, "sha512-7AofBBq1W8qZPQ3uAFpagHRVM1SaP2ZctgKMtcLlBb4diTXISqgNsUn9ymGIP0F58Mdxss501i1+1h0II54IEg=="],
 
     "@clerk/shared": ["@clerk/shared@3.48.1", "", { "dependencies": { "csstype": "3.1.3", "dequal": "2.0.3", "glob-to-regexp": "0.4.1", "js-cookie": "3.0.7", "std-env": "^3.9.0", "swr": "2.3.4" }, "peerDependencies": { "react": "^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0", "react-dom": "^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0" }, "optionalPeers": ["react", "react-dom"], "hasInstallScript": true }, "sha512-O49N5m4QkkSDh40hrLV38vbrSeJaxuBIq+1WA/cuHFyQ5uqeiTUI4I5UzyjNoq5MedJrU20VcbQB5Exy9V/FAg=="],
 
