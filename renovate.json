@@ -3,5 +3,18 @@
   "extends": ["config:recommended"],
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
-  "osvVulnerabilityAlerts": true
+  "osvVulnerabilityAlerts": true,
+  "packageRules": [
+    {
+      "description": "Keep @types/node on Node 24, the major in package.json engines and .nvmrc.",
+      "matchPackageNames": ["@types/node"],
+      "allowedVersions": "<25"
+    },
+    {
+      "description": "Update the Node runtime (.nvmrc and package.json engines) together with @types/node.",
+      "groupName": "Node.js",
+      "matchDatasources": ["node-version", "npm"],
+      "matchPackageNames": ["node", "@types/node"]
+    }
+  ]
 }
