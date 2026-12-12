@@ -27,7 +27,7 @@
         "@streamdown/cjk": "1.0.5",
         "@streamdown/code": "1.1.1",
         "@streamdown/math": "1.0.4",
-        "@streamdown/mermaid": "1.0.2",
+        "@streamdown/mermaid": "1.0.5",
         "@tiptap/extension-text-align": "3.30.5",
         "@tiptap/pm": "3.30.5",
         "@tiptap/react": "3.30.5",
@@ -1014,7 +1014,7 @@
 
     "@streamdown/math": ["@streamdown/math@1.0.4", "", { "dependencies": { "katex": "^0.16.27", "rehype-katex": "^7.0.1", "remark-math": "^6.0.0" }, "peerDependencies": { "react": "^18.0.0 || ^19.0.0" } }, "sha512-+gdewMT9ZewPsGlIaS7EKCMkLe2UZXaYgXbGpofwoHl3wDVR0KIrF1BxX0mcC/pyU7sYXi1S9NxP/tawhV6XwA=="],
 
-    "@streamdown/mermaid": ["@streamdown/mermaid@1.0.2", "", { "dependencies": { "mermaid": "^11.12.2" }, "peerDependencies": { "react": "^18.0.0 || ^19.0.0" } }, "sha512-Fr/4sBWnAeSnxM3PcrV/+DiZe5oPMq9gOkUIAH7ZauJeuwrZ/DVzD4g0zlav6AH0axh2m/sOfrfLtY5aLT7niw=="],
+    "@streamdown/mermaid": ["@streamdown/mermaid@1.0.5", "", { "dependencies": { "mermaid": "^11.17.2" }, "peerDependencies": { "react": "^18.0.0 || ^19.0.0" } }, "sha512-RmIIgtyyDhyk+kox1XKIhI/jl4TGVbi59a6z/HNfjjzI3kBkyXrQFmblmTS01V/GXKSeXMNIj0Oi5/Qztp5Szw=="],
 
     "@swc/helpers": ["@swc/helpers@0.5.23", "", { "dependencies": { "tslib": "^2.8.0" } }, "sha512-5lSsMOTXURePglDfvuAQUqkGek9Hg2kksOYay2m0+XR++b2NWYL/4sWyuvVBIs8oKnJaxkdi9whaL/sqN13afw=="],
 
