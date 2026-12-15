@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@ai-sdk/openai": "3.0.147",
-    "@ai-sdk/react": "3.0.179",
+    "@ai-sdk/react": "3.0.345",
     "@ai-sdk/rsc": "2.0.177",
     "@aws-sdk/client-s3": "3.1045.0",
     "@clerk/nextjs": "6.39.11",
@@ -48,7 +48,7 @@
     "@tiptap/pm": "3.30.5",
     "@tiptap/react": "3.30.5",
     "@tiptap/starter-kit": "3.30.5",
-    "ai": "6.0.177",
+    "ai": "6.0.342",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "cmdk": "1.1.1",
