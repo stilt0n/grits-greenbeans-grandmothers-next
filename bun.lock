@@ -24,7 +24,7 @@
         "@radix-ui/react-slot": "1.2.4",
         "@radix-ui/react-toggle": "1.1.10",
         "@radix-ui/react-tooltip": "1.2.8",
-        "@streamdown/cjk": "1.0.5",
+        "@streamdown/cjk": "1.0.6",
         "@streamdown/code": "1.1.1",
         "@streamdown/math": "1.0.4",
         "@streamdown/mermaid": "1.0.2",
@@ -1008,7 +1008,7 @@
 
     "@storybook/react-dom-shim": ["@storybook/react-dom-shim@10.6.10", "", { "peerDependencies": { "@types/react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0", "@types/react-dom": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0", "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0", "react-dom": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0", "storybook": "^10.6.10" }, "optionalPeers": ["@types/react", "@types/react-dom"] }, "sha512-Rit2fFgyH2Tb+Btfd+bQ6CxeE5CXAzZMLs38o3itAP33FyaoFCL27n9fCExoB4hx4c5udYk+OS34IdKY2WNI7Q=="],
 
-    "@streamdown/cjk": ["@streamdown/cjk@1.0.5", "", { "dependencies": { "mdast-util-gfm-autolink-literal": "^2.1.0", "remark-cjk-friendly": "^2.3.4", "remark-cjk-friendly-gfm-strikethrough": "^2.3.3", "unist-util-visit": "^5.2.0" }, "peerDependencies": { "react": "^18.0.0 || ^19.0.0" } }, "sha512-ScrHOYy0uO3ry34mRsW6sfBOJz0j8evoj72c0W2rscFiALEJQMXwyKYMeajkk1fUl7oemVGNThf3nrSL8OFBSg=="],
+    "@streamdown/cjk": ["@streamdown/cjk@1.0.6", "", { "dependencies": { "mdast-util-gfm-autolink-literal": "^2.1.2", "remark-cjk-friendly": "^2.3.4", "remark-cjk-friendly-gfm-strikethrough": "^2.3.3", "unist-util-visit": "^5.2.0" }, "peerDependencies": { "react": "^18.0.0 || ^19.0.0" } }, "sha512-pkkmNfayYy/Y6WegUb2Ixz6W9N9cKAZsaL96F3F26L6Z9PbQ7icMPzeASHpbu8QRJ1oXfr6EfQaGwGmsKo3f9w=="],
 
     "@streamdown/code": ["@streamdown/code@1.1.1", "", { "dependencies": { "shiki": "^3.19.0" }, "peerDependencies": { "react": "^18.0.0 || ^19.0.0" } }, "sha512-i7HTNuDgZWb+VdrNVOam9gQhIc5MSSDXKWXgbUrn/4vSRaSMM+Rtl10MQj4wLWPNpF7p80waJsAqFP8HZfb0Jg=="],
 
