@@ -93,7 +93,7 @@
     "eslint-config-next": "16.5.1",
     "eslint-plugin-storybook": "10.6.10",
     "postcss": "8.5.35",
-    "prettier": "3.10.2",
+    "prettier": "3.10.3",
     "storybook": "10.6.10",
     "tailwindcss": "3.4.19",
     "typescript": "5.9.3"
