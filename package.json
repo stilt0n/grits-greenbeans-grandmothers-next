@@ -24,7 +24,7 @@
     "@ai-sdk/openai": "3.0.149",
     "@ai-sdk/react": "3.0.350",
     "@ai-sdk/rsc": "2.0.347",
-    "@aws-sdk/client-s3": "3.1189.0",
+    "@aws-sdk/client-s3": "3.1190.0",
     "@clerk/nextjs": "6.39.12",
     "@hookform/resolvers": "7.0.19",
     "@libsql/client": "0.18.0",
