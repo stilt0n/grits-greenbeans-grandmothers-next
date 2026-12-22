@@ -7,7 +7,7 @@
       "dependencies": {
         "@ai-sdk/openai": "3.0.150",
         "@ai-sdk/react": "3.0.354",
-        "@ai-sdk/rsc": "2.0.349",
+        "@ai-sdk/rsc": "2.0.351",
         "@aws-sdk/client-s3": "3.1192.0",
         "@clerk/nextjs": "6.39.12",
         "@hookform/resolvers": "7.0.22",
@@ -148,7 +148,7 @@
 
     "@ai-sdk/react": ["@ai-sdk/react@3.0.354", "", { "dependencies": { "@ai-sdk/provider-utils": "4.0.69", "ai": "6.0.351", "swr": "^2.2.5", "throttleit": "2.1.0" }, "peerDependencies": { "react": "^18 || ~19.0.1 || ~19.1.2 || ^19.2.1" } }, "sha512-et7EcorGoKOl8klb2wKSFD56I0Dc0ivsMY6EJ1E2R2mTlE4PjBSIt8chZSfNhN2KOC3Uq1oxZIE8wsnXwertug=="],
 
-    "@ai-sdk/rsc": ["@ai-sdk/rsc@2.0.349", "", { "dependencies": { "@ai-sdk/provider": "3.0.19", "@ai-sdk/provider-utils": "4.0.69", "ai": "6.0.349", "jsondiffpatch": "0.7.6" }, "peerDependencies": { "react": "^18 || ~19.0.1 || ~19.1.2 || ^19.2.1", "zod": "^3.25.76 || ^4.1.8" }, "optionalPeers": ["zod"] }, "sha512-9OHFMB8uAth11YfJid50O356SCX+UhMh3GnTG1d78VEC+nN5D/Og4Fgkc7A5g6hzsJ2fWhKpz0VvP7TznDQUVQ=="],
+    "@ai-sdk/rsc": ["@ai-sdk/rsc@2.0.351", "", { "dependencies": { "@ai-sdk/provider": "3.0.19", "@ai-sdk/provider-utils": "4.0.69", "ai": "6.0.351", "jsondiffpatch": "0.7.6" }, "peerDependencies": { "react": "^18 || ~19.0.1 || ~19.1.2 || ^19.2.1", "zod": "^3.25.76 || ^4.1.8" }, "optionalPeers": ["zod"] }, "sha512-kM+q+sv26og8YbakntWxdSvlu5YtMgb8z1IgbKO7h+kMHZDdH2+GVSntnwDdgJnAa3ZOoy8/etpY64nFGjphOQ=="],
 
     "@alloc/quick-lru": ["@alloc/quick-lru@5.2.0", "", {}, "sha512-UrcABB+4bUrFABwbluTIBErXwvbsU/V7TZWfmbgJfbkwiBuziS9gxdODUyuiecfdGQ85jglMW6juS3+z5TsKLw=="],
 
@@ -2808,7 +2808,7 @@
 
     "@ai-sdk/react/ai": ["ai@6.0.351", "", { "dependencies": { "@ai-sdk/gateway": "3.0.256", "@ai-sdk/provider": "3.0.19", "@ai-sdk/provider-utils": "4.0.69", "@opentelemetry/api": "^1.9.0" }, "peerDependencies": { "zod": "^3.25.76 || ^4.1.8" } }, "sha512-RW7LoMB+hDP+X5uEi2sOc3uMcoQoNixBk9BcASptGBP41S5ALLRNQJNfsEwvosGEND7AO1GTGY8M3A4YVoLnRQ=="],
 
-    "@ai-sdk/rsc/ai": ["ai@6.0.349", "", { "dependencies": { "@ai-sdk/gateway": "3.0.254", "@ai-sdk/provider": "3.0.19", "@ai-sdk/provider-utils": "4.0.69", "@opentelemetry/api": "^1.9.0" }, "peerDependencies": { "zod": "^3.25.76 || ^4.1.8" } }, "sha512-RLuvGpf7qWI5ZqZJGTi0r1c/oRNnWk2V7K/CsYXJviU0HeDB7PCos/whe6KcjYNLietiTrSitJlIyMrwZFMnAA=="],
+    "@ai-sdk/rsc/ai": ["ai@6.0.351", "", { "dependencies": { "@ai-sdk/gateway": "3.0.256", "@ai-sdk/provider": "3.0.19", "@ai-sdk/provider-utils": "4.0.69", "@opentelemetry/api": "^1.9.0" }, "peerDependencies": { "zod": "^3.25.76 || ^4.1.8" } }, "sha512-RW7LoMB+hDP+X5uEi2sOc3uMcoQoNixBk9BcASptGBP41S5ALLRNQJNfsEwvosGEND7AO1GTGY8M3A4YVoLnRQ=="],
 
     "@aws-sdk/checksums/@smithy/types": ["@smithy/types@4.21.0", "", { "dependencies": { "tslib": "^2.6.2" } }, "sha512-4zXqqxCPZFUQ5ByaqaCrMCiaKo2aJ7df05sVEy+hdWMtDzNXIkPoy8S0ZpgYZSrBAii/3YtLAAkfq92lNeEd0g=="],
 
@@ -3264,7 +3264,7 @@
 
     "@ai-sdk/react/ai/@ai-sdk/gateway": ["@ai-sdk/gateway@3.0.256", "", { "dependencies": { "@ai-sdk/provider": "3.0.19", "@ai-sdk/provider-utils": "4.0.69", "@vercel/oidc": "3.2.0" }, "peerDependencies": { "zod": "^3.25.76 || ^4.1.8" } }, "sha512-cyTbQSTJFHMKpoBxY7rlphCvf6aveEDgvK3U5Ctm6eNCj9BgL2vpkfS2YV1RRCqU+bKqxCyVsLnlbW8lUQtN7w=="],
 
-    "@ai-sdk/rsc/ai/@ai-sdk/gateway": ["@ai-sdk/gateway@3.0.254", "", { "dependencies": { "@ai-sdk/provider": "3.0.19", "@ai-sdk/provider-utils": "4.0.69", "@vercel/oidc": "3.2.0" }, "peerDependencies": { "zod": "^3.25.76 || ^4.1.8" } }, "sha512-QiyXE5Rjl71+HgMW00wmsxMsHSp34GQidPoctyx9ZoZmsHTTBSQuzMlrWw7noRka55MzecKBFIlWRwPCd651Ew=="],
+    "@ai-sdk/rsc/ai/@ai-sdk/gateway": ["@ai-sdk/gateway@3.0.256", "", { "dependencies": { "@ai-sdk/provider": "3.0.19", "@ai-sdk/provider-utils": "4.0.69", "@vercel/oidc": "3.2.0" }, "peerDependencies": { "zod": "^3.25.76 || ^4.1.8" } }, "sha512-cyTbQSTJFHMKpoBxY7rlphCvf6aveEDgvK3U5Ctm6eNCj9BgL2vpkfS2YV1RRCqU+bKqxCyVsLnlbW8lUQtN7w=="],
 
     "@babel/core/@babel/code-frame/@babel/helper-validator-identifier": ["@babel/helper-validator-identifier@7.29.20", "", {}, "sha512-k1kpe/n+l8pQW3pgxjRZQbnesfk1DSQpVV7pQ98VEe0EtK4LD79cFg576z6epzA/5WsKv5Gm866TD2tkH2+kvA=="],
 
