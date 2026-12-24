@@ -1,5 +1,11 @@
 import { openai } from '@ai-sdk/openai';
-import { stepCountIs, streamText, type UIMessage } from 'ai';
+import {
+  createUIMessageStreamResponse,
+  isStepCount,
+  streamText,
+  toUIMessageStream,
+  type UIMessage,
+} from 'ai';
 import { z } from 'zod';
 import { loadRecipePage } from '@/lib/loaders/load-recipe-page';
 import { buildChatPrompt } from '@/lib/ai/prompt';
@@ -13,7 +19,7 @@ const textPartSchema = z.object({
   text: z.string(),
 });
 
-// Assistant messages from useChat (AI SDK v6) include non-text parts such as
+// Assistant messages from useChat include non-text parts such as
 // `step-start` alongside text parts. We accept those at the boundary so the
 // schema doesn't reject otherwise-valid conversations, but they're filtered
 // out before prompt construction below.
@@ -75,19 +81,21 @@ export const POST = async (request: Request) => {
     ),
   }));
 
-  const { system, messages: modelMessages } = await buildChatPrompt({
+  const { instructions, messages: modelMessages } = await buildChatPrompt({
     recipe,
     messages: uiMessages,
   });
 
   const result = streamText({
     model: openai(CHAT_MODEL_ID),
-    system,
+    instructions,
     messages: modelMessages,
     tools: recipeMathTools,
-    stopWhen: stepCountIs(3),
+    stopWhen: isStepCount(3),
     abortSignal: request.signal,
   });
 
-  return result.toUIMessageStreamResponse();
+  return createUIMessageStreamResponse({
+    stream: toUIMessageStream({ stream: result.stream }),
+  });
 };

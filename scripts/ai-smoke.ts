@@ -1,4 +1,4 @@
-// Throwaway smoke test for AI SDK 6 + OpenAI mini model.
+// Throwaway smoke test for AI SDK 7 + OpenAI mini model.
 // Confirms streamText works against the model id we plan to use in the
 // grandmother-bot route handler. Safe to delete once Milestone 5 is wired.
 //

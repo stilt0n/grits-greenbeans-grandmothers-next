@@ -47,7 +47,7 @@ export interface BuildChatPromptArgs {
 }
 
 export interface BuiltChatPrompt {
-  system: string;
+  instructions: string;
   messages: ModelMessage[];
 }
 
@@ -78,7 +78,7 @@ export const buildChatPrompt = async ({
   }
 
   return {
-    system: GRANDMOTHER_SYSTEM_PROMPT,
+    instructions: GRANDMOTHER_SYSTEM_PROMPT,
     messages: modelMessages,
   };
 };
