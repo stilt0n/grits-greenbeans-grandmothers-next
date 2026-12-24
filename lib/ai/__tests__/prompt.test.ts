@@ -26,11 +26,11 @@ const uiMessage = (
 
 describe('buildChatPrompt', () => {
   it('uses the grandmother system prompt verbatim', async () => {
-    const { system } = await buildChatPrompt({
+    const { instructions } = await buildChatPrompt({
       recipe: fixtureRecipe,
       messages: [uiMessage('user', 'What does this recipe make?')],
     });
-    expect(system).toBe(GRANDMOTHER_SYSTEM_PROMPT);
+    expect(instructions).toBe(GRANDMOTHER_SYSTEM_PROMPT);
   });
 
   it('matches the snapshot for a fixture recipe + single user turn', async () => {

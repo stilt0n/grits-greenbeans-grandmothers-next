@@ -35,7 +35,7 @@ export const generateDescriptionAction = async (
   for (let retries = 0; retries < 2; retries++) {
     const result = await generateText({
       model: openai('gpt-4o-mini'),
-      system: systemMessage,
+      instructions: systemMessage,
       messages: [{ role: 'user', content: prompt }],
     });
     if (result.text.length > 0 && result.text.length <= 160) {

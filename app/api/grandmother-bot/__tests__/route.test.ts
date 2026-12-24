@@ -21,7 +21,7 @@ const userMessage = (text: string): UIMessage => ({
 // Captured args from the mocked streamText so tests can assert on what the
 // route assembled and passed through.
 type CapturedCall = {
-  system: string;
+  instructions: string;
   messages: unknown;
   model: unknown;
 };
@@ -34,13 +34,15 @@ mock.module('ai', () => {
     streamText: (args: CapturedCall) => {
       captured.last = args;
       return {
-        toUIMessageStreamResponse: () =>
-          new Response('streamed', {
-            status: 200,
-            headers: { 'content-type': 'text/event-stream' },
-          }),
+        stream: new ReadableStream(),
       };
     },
+    toUIMessageStream: () => new ReadableStream(),
+    createUIMessageStreamResponse: () =>
+      new Response('streamed', {
+        status: 200,
+        headers: { 'content-type': 'text/event-stream' },
+      }),
   };
 });
 
@@ -167,7 +169,7 @@ describe('POST /api/grandmother-bot', () => {
     await POST(
       postJson({ recipeId: 42, messages: [userMessage('Tell me about it.')] })
     );
-    expect(captured.last?.system).toContain('grandmother_bot');
+    expect(captured.last?.instructions).toContain('grandmother_bot');
     expect(Array.isArray(captured.last?.messages)).toBe(true);
   });
 });
