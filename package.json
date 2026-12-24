@@ -106,7 +106,7 @@
     "prosemirror-view": "1.44.4",
     "prosemirror-transform": "1.13.0",
     "zod": "4.6.7",
-    "@ai-sdk/provider-utils": "4.0.69",
+    "@ai-sdk/provider-utils": "5.0.98",
     "@babel/core": "7.29.21",
     "baseline-browser-mapping": "2.11.46",
     "brace-expansion@<1.1.21": "1.1.21",
