@@ -1,10 +1,10 @@
-import { describe, it, expect } from 'bun:test';
+import { describe, expect } from 'bun:test';
 import { eq } from 'drizzle-orm';
 import { setupTestDb } from '@/lib/__tests__/helpers/test-db';
 import * as schema from '@/db/schema';
 import { createRecipe } from '../create';
 
-const getTestDb = setupTestDb();
+const { getTestDb, it } = setupTestDb();
 
 describe('createRecipe', () => {
   it('inserts a recipe and returns its id', async () => {

@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, beforeEach } from 'bun:test';
+import { afterAll, beforeAll, it as bunIt } from 'bun:test';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -8,9 +8,13 @@ import { migrate } from 'drizzle-orm/libsql/migrator';
 import { dbStorage, type Db } from '@/db';
 import * as schema from '@/db/schema';
 
-// Registers beforeAll/beforeEach hooks that build an isolated libsql db,
-// run migrations against it, and inject it into AsyncLocalStorage so that
-// any getDb() call deeper in the stack resolves to the test db.
+// Registers beforeAll hooks that build an isolated libsql db and run
+// migrations against it. The returned `it` wraps each test body in
+// dbStorage.run() so getDb() resolves to the test db.
+//
+// bun:test used to leak AsyncLocalStorage.enterWith() from beforeEach into
+// the test body. Bun 1.4.1 dropped that leak, matching Node.js, so the
+// store has to be entered in the same callback as the test.
 //
 // We use a per-suite temp file rather than `:memory:` because libsql's
 // client.transaction() opens a second connection, and `:memory:` databases
@@ -33,14 +37,18 @@ export const setupTestDb = () => {
     await migrate(testDb, { migrationsFolder: './migrations' });
   });
 
-  beforeEach(() => {
-    dbStorage.enterWith(testDb);
-  });
-
   afterAll(() => {
     client?.close();
     if (tmpDir) rmSync(tmpDir, { recursive: true, force: true });
   });
 
-  return () => testDb;
+  const getTestDb = () => testDb;
+
+  const it = ((
+    name: string,
+    fn: () => void | Promise<unknown>,
+    timeout?: number
+  ) => bunIt(name, () => dbStorage.run(testDb, fn), timeout)) as typeof bunIt;
+
+  return { getTestDb, it };
 };
