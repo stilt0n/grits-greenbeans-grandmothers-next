@@ -1,11 +1,11 @@
-import { describe, it, expect } from 'bun:test';
+import { describe, expect } from 'bun:test';
 import { and, eq } from 'drizzle-orm';
 import { setupTestDb } from '@/lib/__tests__/helpers/test-db';
 import * as schema from '@/db/schema';
 import { createRecipe } from '../create';
 import { updateRecipe } from '../update';
 
-const getTestDb = setupTestDb();
+const { getTestDb, it } = setupTestDb();
 
 const tagsForRecipe = async (recipeId: number) => {
   const db = getTestDb();

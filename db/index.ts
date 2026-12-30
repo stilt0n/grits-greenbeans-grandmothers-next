@@ -10,7 +10,7 @@ if (process.env.NODE_ENV !== 'test') {
 
 export type Db = ReturnType<typeof drizzle<typeof schema>>;
 
-// Exported so the test helper can call enterWith() to inject a per-test db.
+// Exported so the test helper can call run() to inject a per-test db.
 // Production code must not touch this directly — use getDb() / withDb().
 export const dbStorage = new AsyncLocalStorage<Db>();
 

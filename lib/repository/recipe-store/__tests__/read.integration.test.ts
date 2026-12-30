@@ -1,10 +1,10 @@
-import { describe, it, expect, beforeAll } from 'bun:test';
+import { describe, expect, beforeAll } from 'bun:test';
 import { setupTestDb } from '@/lib/__tests__/helpers/test-db';
 import { getDb } from '@/db';
 import * as schema from '@/db/schema';
 import { getRecipes, getRecipesFilteredByTag, getRecipeCount } from '../read';
 
-const getTestDb = setupTestDb();
+const { getTestDb, it } = setupTestDb();
 
 const SOUTHERN = '__TEST_FIXTURE_southern__';
 const BREAKFAST = '__TEST_FIXTURE_breakfast__';
